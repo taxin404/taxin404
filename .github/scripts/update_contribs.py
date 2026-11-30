@@ -31,18 +31,17 @@ def stars(repo):
 
 
 def commits(repo):
-    """Commits by USER on the default branch, straight from the commits API.
+    """Commits by USER on the repo's default branch, via commit search.
 
-    The /contributors endpoint is too coarse here: for omarchy it lists 447
-    contributors but omits this user even though /commits?author=... returns
-    their merged commit. One item per page keeps this to a single request.
+    The commits API's ?author= filter (and /contributors, which is too coarse
+    anyway) stop matching after a GitHub username rename. Commit search by the
+    current login resolves renames correctly, so use it instead. Per-repo
+    counts are small, so the 1000-result search cap is not a concern.
     """
     try:
-        out = gh("api", "-i", f"repos/{repo}/commits?author={USER}&per_page=1")
-        last = re.search(r'page=(\d+)>;\s*rel="last"', out, re.IGNORECASE)
-        if last:
-            return int(last.group(1))
-        return len(json.loads(out.split("\r\n\r\n", 1)[-1]))
+        out = gh("search", "commits", "--author", USER, "--repo", repo,
+                 "--limit", "1000", "--json", "sha")
+        return len(json.loads(out))
     except Exception:
         return 0
 
