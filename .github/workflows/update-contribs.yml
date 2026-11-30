@@ -28,7 +28,7 @@ jobs:
       - name: Regenerate contributions block
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USER: taxin-404
+          GH_USER: taxin404
         run: python3 .github/scripts/update_contribs.py
 
       - name: Commit if changed

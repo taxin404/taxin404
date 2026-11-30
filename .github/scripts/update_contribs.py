@@ -6,7 +6,7 @@ import json, os, re, subprocess
 from collections import defaultdict
 from pathlib import Path
 
-USER = os.environ.get("GH_USER", "taxin-404")
+USER = os.environ.get("GH_USER", "taxin404")
 SHOW_TIMELINE = False          # True = also list individual PRs under the cards
 HIDE = set()                   # repos to leave out, e.g. {"someowner/somerepo"}
 
