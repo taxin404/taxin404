@@ -5,10 +5,21 @@ so nothing has to be added by hand."""
 import json, os, re, subprocess
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import quote
 
 USER = os.environ.get("GH_USER", "taxin404")
 SHOW_TIMELINE = False          # True = also list individual PRs under the cards
 HIDE = set()                   # repos to leave out, e.g. {"someowner/somerepo"}
+
+# Every email you have committed with (previous usernames, personal email, ...).
+# Commits are matched by author email, so this stays correct across renames and
+# counts commits GitHub hasn't linked to your account yet.
+ALIAS_EMAILS = [
+    "186607085+taxin-404@users.noreply.github.com",
+    "186607085+Mutacim-Billah-Tacin@users.noreply.github.com",
+    "186607085+taxin404@users.noreply.github.com",
+    "mutacimbillah818@gmail.com",
+]
 
 
 def gh(*args):
@@ -31,19 +42,30 @@ def stars(repo):
 
 
 def commits(repo):
-    """Commits by USER on the repo's default branch, via commit search.
+    """Commits by you on the repo's default branch, across all your emails.
 
-    The commits API's ?author= filter (and /contributors, which is too coarse
-    anyway) stop matching after a GitHub username rename. Commit search by the
-    current login resolves renames correctly, so use it instead. Per-repo
-    counts are small, so the 1000-result search cap is not a concern.
+    The commits API's ?author= filter no longer resolves after a username
+    rename, and commits made with an email that isn't linked to the account are
+    invisible to login-based lookups anyway. Filtering by each known author
+    email (reading the Link header's last page for an exact count) counts both.
+    Each commit has exactly one author email, so the per-email counts add up.
     """
-    try:
-        out = gh("search", "commits", "--author", USER, "--repo", repo,
-                 "--limit", "1000", "--json", "sha")
-        return len(json.loads(out))
-    except Exception:
-        return 0
+    total = 0
+    for email in ALIAS_EMAILS:
+        try:
+            out = gh("api", "-i",
+                     f"repos/{repo}/commits?author={quote(email)}&per_page=1")
+        except Exception:
+            continue
+        m = re.search(r'page=(\d+)>;\s*rel="last"', out, re.IGNORECASE)
+        if m:
+            total += int(m.group(1))
+        else:
+            try:
+                total += len(json.loads(out.split("\r\n\r\n", 1)[-1]))
+            except Exception:
+                pass
+    return total
 
 
 # 1) repos where your commits were ACCEPTED (they're on the project's default branch),
