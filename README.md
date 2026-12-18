@@ -34,7 +34,7 @@ I build services with **Spring Boot** and ship the front end with **Angular**.
 <div align="center">
 
 ![Projects](https://img.shields.io/badge/projects-6-1793d1?style=for-the-badge&logo=github&logoColor=white)
-![PRs](https://img.shields.io/badge/PRs_landed-16-2ea44f?style=for-the-badge&logo=git&logoColor=white)
+![PRs](https://img.shields.io/badge/PRs_landed-17-2ea44f?style=for-the-badge&logo=git&logoColor=white)
 ![Reach](https://img.shields.io/badge/combined_reach-50.5k_stars-e3b341?style=for-the-badge&logo=starship&logoColor=white)
 
 </div>
@@ -52,7 +52,7 @@ I build services with **Spring Boot** and ship the front end with **Angular**.
 </tr>
 <tr>
 <td width="72" align="center" valign="middle"><a href="https://github.com/luohoa97/cordial"><img src="https://github.com/luohoa97.png?size=96" width="56" alt="luohoa97"/></a></td>
-<td valign="middle"><a href="https://github.com/luohoa97/cordial"><b>luohoa97/cordial</b></a><br/><img src="https://img.shields.io/github/stars/luohoa97/cordial?style=flat-square&logo=github&color=1793d1"/> <img src="https://img.shields.io/badge/PRs-1-2ea44f?style=flat-square"/> <img src="https://img.shields.io/badge/commits-1-8957e5?style=flat-square"/></td>
+<td valign="middle"><a href="https://github.com/luohoa97/cordial"><b>luohoa97/cordial</b></a><br/><img src="https://img.shields.io/github/stars/luohoa97/cordial?style=flat-square&logo=github&color=1793d1"/> <img src="https://img.shields.io/badge/PRs-2-2ea44f?style=flat-square"/> <img src="https://img.shields.io/badge/commits-3-8957e5?style=flat-square"/></td>
 <td width="72" align="center" valign="middle"><a href="https://github.com/ixiumu/google-drive-webdav-workers"><img src="https://github.com/ixiumu.png?size=96" width="56" alt="ixiumu"/></a></td>
 <td valign="middle"><a href="https://github.com/ixiumu/google-drive-webdav-workers"><b>ixiumu/google-drive-webdav-workers</b></a><br/><img src="https://img.shields.io/github/stars/ixiumu/google-drive-webdav-workers?style=flat-square&logo=github&color=1793d1"/> <img src="https://img.shields.io/badge/PRs-1-2ea44f?style=flat-square"/> <img src="https://img.shields.io/badge/commits-11-8957e5?style=flat-square"/></td>
 </tr>
